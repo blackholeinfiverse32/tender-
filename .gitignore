@@ -4,6 +4,9 @@ __pycache__/
 *$py.class
 *.so
 .Python
+env/
+venv/
+ENV/
 build/
 develop-eggs/
 dist/
@@ -19,33 +22,37 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-MANIFEST
 
-# Virtual environments
+# Virtual Environment
 venv/
-env/
 ENV/
-env.bak/
-venv.bak/
-
-# Node modules
-node_modules/
-.cache/
-.next/
-*.log
-
-# Large files
-*.dll
-*.lib
-*.node
-*.pack
-
-# OS
-.DS_Store
-Thumbs.db
+env/
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Scraped Data
+m_backend/scraped_data/
+*.json
+
+# Logs
+*.log
+
+# Chrome Driver
+chromedriver.exe
+chromedriver
+
+# Streamlit
+.streamlit/
+
+# Temporary files
+*.tmp
+*.bak

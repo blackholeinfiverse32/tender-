@@ -1,18 +1,17 @@
 @echo off
-echo Starting Tender Scraper Application...
+echo ========================================
+echo   GEM Tender Scraper - Starting...
+echo ========================================
 echo.
 
-echo Installing dependencies...
-pip install -r requirements.txt
+echo [1/2] Starting Backend Server...
+start "Backend Server" cmd /k "cd m_backend && python -m uvicorn main:app --reload --port 8000"
+
+echo Waiting for backend to start...
+timeout /t 5 /nobreak > nul
 
 echo.
-echo Starting backend server...
-start cmd /k "cd m_backend && python -m uvicorn main:app --host 0.0.0.0 --port 8001"
-
-timeout /t 3 /nobreak > nul
-
-echo Starting frontend...
-set STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+echo [2/2] Starting Frontend...
 streamlit run frontend.py
 
 pause
